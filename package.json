@@ -1,0 +1,63 @@
+{
+  "name": "shahadati",
+  "version": "1.0.0",
+  "description": "إصدار الشهادات المدرسية",
+  "author": "messaoudi-tech",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "@electron/universal": {
+      "minimatch": "11.0.22",
+      "dir-compare": {
+        "minimatch": "3.1.5"
+      }
+    },
+    "app-builder-lib": {
+      "semver": "7.8.6",
+      "minimatch": "11.0.22",
+      "@electron/get": {
+        "semver": "6.3.2"
+      },
+      "tiny-async-pool": {
+        "semver": "5.7.3"
+      },
+      "tar": "8.2.0"
+    }
+  },
+  "build": {
+    "appId": "tech.messaoudi.shahadati",
+    "productName": "شهادتي",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "sw.js",
+      "icon-192.png",
+      "icon-512.ico",
+      "icon-512.png",
+      "icon-maskable-512.png",
+      "apple-touch-icon.png",
+      "electron/main.cjs"
+    ],
+    "win": {
+      "icon": "icon-512.ico",
+      "target": "nsis",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
